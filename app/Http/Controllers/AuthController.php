@@ -20,7 +20,6 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
-            'fecha_registro' => now(),
         ]);
 
         return $this->successResponse(

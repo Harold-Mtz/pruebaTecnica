@@ -20,6 +20,21 @@ class UserController extends Controller
             UserResource::collection($users));
     }
 
+    public function store(UserRequest $request)
+    {
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => $request->password,
+        ]);
+
+        return $this->successResponse(
+            new UserResource($user),
+            'Usuario creado',
+            201
+        );
+    }
+
     public function show($id)
     {
         $user = User::find($id);

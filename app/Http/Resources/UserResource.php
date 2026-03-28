@@ -15,10 +15,10 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'email' => $this->email,
-            'fecha_registro' => $this->fecha_registro,
+            'Id' => $this->id,
+            'Nombre' => $this->name,
+            'Email' => $this->email,
+            'FechaRegistro' => $this->created_at->format('Y-m-d H:i:s'),
         ];
     }
 }
